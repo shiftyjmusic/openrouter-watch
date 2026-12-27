@@ -131,7 +131,7 @@ Hover or focus a point for provider, endpoint, cache-read and cache-savings deta
 - Sortable provider table with a highlighted sorted column, bold metric columns, compact price cells and no horizontal scrolling on desktop.
 - Color-coded modality, precision, ZDR, tools and service-tier badges; guarded provider rows show a square gold lock badge in the left gutter outside the provider list on wide screens (with symmetric extra page spacing), falling back inline on narrow screens. All hover info texts use the shared HelpTip tooltip.
 - Cheapest input, cheapest output and best price-performance badges with matching KPI colors.
-- Color-coded quickstart chips for frequently used models: 18 curated defaults covering popular, budget/agent and frontier models (including DeepSeek V4.1 Flash 1214/1017, GLM 5.3 Flash, Kimi K3.1/K3.2, GPT-6, Claude 5.6 and latest aliases that resolve to the current model); add from search, remove on hover, rename, reorder and reset defaults.
+- Color-coded quickstart chips for frequently used models: 20 curated defaults covering popular, budget/agent and frontier models (including DeepSeek V4.1 Flash 1214/1017, GLM 5.3 Flash, Kimi K3.1/K3.2, GPT-6, GPT-6.3 Astra, Claude 5.6 and Claude Fable 5.2 and latest aliases that resolve to the current model); add from search, remove on hover, rename, reorder and reset defaults. A displayed model that is not yet a quickstart shows a plus badge before its title to add it in one click.
 - Copyable model slug and endpoint routing snippets.
 
 ### Guardrails and API keys

@@ -23,10 +23,10 @@
   --gold-soft: rgba(180, 131, 30, 0.12);
   --danger: #dc2626;
   --danger-soft: rgba(220, 38, 38, 0.08);
-  --warning: #b45309;
-  --warning-soft: rgba(180, 83, 9, 0.08);
-  --state-warning: #b45309;
-  --state-attention: #dc2626;
+  --warning: #dc2626;
+  --warning-soft: rgba(220, 38, 38, 0.08);
+  --state-warning: #dc2626;
+  --state-attention: #b45309;
   --state-success: #15803d;
   --info-soft: rgba(59, 130, 246, 0.08);
   --mod-blue: #2563eb;
@@ -116,10 +116,10 @@
     --gold-soft: rgba(229, 184, 92, 0.12);
     --danger: #f87171;
     --danger-soft: rgba(248, 113, 113, 0.1);
-    --warning: #fbbf24;
-    --warning-soft: rgba(251, 191, 36, 0.1);
-    --state-warning: #fbbf24;
-    --state-attention: #f87171;
+    --warning: #f87171;
+    --warning-soft: rgba(248, 113, 113, 0.1);
+    --state-warning: #f87171;
+    --state-attention: #fbbf24;
     --state-success: #4ade80;
     --info-soft: rgba(96, 165, 250, 0.1);
     --mod-blue: #60a5fa;
@@ -160,10 +160,10 @@
   --gold-soft: rgba(229, 184, 92, 0.12);
   --danger: #f87171;
   --danger-soft: rgba(248, 113, 113, 0.1);
-  --warning: #fbbf24;
-  --warning-soft: rgba(251, 191, 36, 0.1);
-  --state-warning: #fbbf24;
-  --state-attention: #f87171;
+  --warning: #f87171;
+  --warning-soft: rgba(248, 113, 113, 0.1);
+  --state-warning: #f87171;
+  --state-attention: #fbbf24;
   --state-success: #4ade80;
   --info-soft: rgba(96, 165, 250, 0.1);
   --mod-blue: #60a5fa;
@@ -203,10 +203,10 @@
   --gold-soft: rgba(229, 192, 122, 0.14);
   --danger: #fca5a5;
   --danger-soft: rgba(252, 165, 165, 0.12);
-  --warning: #fcd34d;
-  --warning-soft: rgba(252, 211, 77, 0.12);
-  --state-warning: #fcd34d;
-  --state-attention: #fca5a5;
+  --warning: #fca5a5;
+  --warning-soft: rgba(252, 165, 165, 0.12);
+  --state-warning: #fca5a5;
+  --state-attention: #fcd34d;
   --state-success: #86efac;
   --info-soft: rgba(147, 197, 253, 0.12);
   --mod-blue: #93c5fd;
@@ -1218,13 +1218,13 @@ button:disabled {
 }
 
 .badge-quant-unknown {
-  --tag-color: var(--state-attention);
+  --tag-color: var(--state-warning);
 }
 
 .badge-precision.badge-quant-unknown {
-  border-color: color-mix(in srgb, var(--state-attention) 45%, transparent);
-  background: color-mix(in srgb, var(--state-attention) 10%, transparent);
-  color: var(--state-attention);
+  border-color: color-mix(in srgb, var(--state-warning) 45%, transparent);
+  background: color-mix(in srgb, var(--state-warning) 10%, transparent);
+  color: var(--state-warning);
   font-weight: 650;
 }
 
@@ -1247,9 +1247,9 @@ button:disabled {
 }
 
 .badge-multi-endpoints {
-  border-color: color-mix(in srgb, var(--state-warning) 42%, transparent);
-  background: color-mix(in srgb, var(--state-warning) 12%, transparent);
-  color: var(--state-warning);
+  border-color: color-mix(in srgb, var(--state-attention) 42%, transparent);
+  background: color-mix(in srgb, var(--state-attention) 12%, transparent);
+  color: var(--state-attention);
   font-weight: 650;
 }
 
@@ -1591,6 +1591,45 @@ button:disabled {
   font-size: 22px;
   margin: 0;
   overflow-wrap: anywhere;
+}
+
+.quickstart-add-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--warning) 55%, transparent);
+  border-radius: 999px;
+  background: var(--warning-soft);
+  color: var(--warning);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--warning) 12%, transparent);
+  cursor: pointer;
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    transform 0.16s ease;
+}
+
+.quickstart-add-badge:hover,
+.quickstart-add-badge:focus-visible {
+  border-color: color-mix(in srgb, var(--warning) 85%, transparent);
+  background: color-mix(in srgb, var(--warning) 22%, var(--surface));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--warning) 18%, transparent);
+  transform: translateY(-1px);
+}
+
+.quickstart-add-badge:focus-visible {
+  outline: 2px solid var(--warning);
+  outline-offset: 2px;
+}
+
+.quickstart-add-badge:disabled {
+  opacity: 0.6;
+  cursor: default;
+  transform: none;
 }
 
 .model-meta {
@@ -2237,10 +2276,10 @@ input[type='checkbox'] {
   flex: none;
   width: 26px;
   height: 26px;
-  border: 1px solid color-mix(in srgb, var(--gold) 32%, transparent);
+  border: 1px solid color-mix(in srgb, var(--state-success) 42%, transparent);
   border-radius: 7px;
-  background: var(--gold-soft);
-  color: var(--gold);
+  background: color-mix(in srgb, var(--state-success) 12%, transparent);
+  color: var(--state-success);
 }
 
 .provider-info {
@@ -3758,7 +3797,7 @@ input[type='checkbox'] {
     height: 32px;
     border-radius: 9px;
     background: var(--surface);
-    box-shadow: 0 2px 8px color-mix(in srgb, var(--gold) 16%, transparent);
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--state-success) 20%, transparent);
   }
 }
 

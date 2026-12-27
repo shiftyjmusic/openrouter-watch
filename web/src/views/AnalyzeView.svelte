@@ -89,6 +89,7 @@
   let rowHighlightTimer: number | undefined;
 
   let quickstartsModalOpen = $state(false);
+  let addingQuickstart = $state(false);
 
   let selectedProviders = $state<string[]>([]);
   let applyGuardrailModalOpen = $state(false);
@@ -116,6 +117,11 @@
   let availableProviders = $derived.by(() => {
     const providers = analysis?.providers.map((row) => row.provider_slug) ?? [];
     return [...new Set(providers.filter(Boolean))].sort();
+  });
+  let showAddQuickstart = $derived.by(() => {
+    if (!analysis || !$quickstarts || switchingModel) return false;
+    const ids = new Set($quickstarts.items.map((item) => item.modelId));
+    return !ids.has(analysis.model.id) && !($selectedModelId && ids.has($selectedModelId));
   });
   let providerEndpointCounts = $derived.by(() => {
     const counts = new Map<string, number>();
@@ -367,6 +373,16 @@
 
   function removeQuickstart(modelId: string, label: string): void {
     void toggleQuickstart(modelId, label);
+  }
+
+  async function addCurrentQuickstart(): Promise<void> {
+    if (!analysis || addingQuickstart) return;
+    addingQuickstart = true;
+    try {
+      await toggleQuickstart(analysis.model.id, analysis.model.name);
+    } finally {
+      addingQuickstart = false;
+    }
   }
 
   function toggleProvider(slug: string): void {
@@ -723,6 +739,22 @@
     <header class="model-head">
       <div class="model-head-main">
         <div class="row-tight wrap">
+          {#if showAddQuickstart}
+            <HelpTip
+              text={$t('quickstarts.addAria', { model: analysis.model.name })}
+              trigger="span"
+            >
+              <button
+                type="button"
+                class="quickstart-add-badge"
+                aria-label={$t('quickstarts.addAria', { model: analysis.model.name })}
+                disabled={addingQuickstart}
+                onclick={() => void addCurrentQuickstart()}
+              >
+                <Icon name="plus" size={14} />
+              </button>
+            </HelpTip>
+          {/if}
           <h1>{analysis.model.name}</h1>
           {#if analysis.model.is_free}
             <span class="badge badge-success">{$t('analyze.free')}</span>
