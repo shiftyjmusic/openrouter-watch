@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="60 50 280 176" role="img" aria-label="OpenRouter Watch logo">
+  <style>
+    svg {
+      --orw-text: #0f172a;
+      --orw-primary-fg: #ffffff;
+      --orw-accent: #6d28d9;
+      --orw-accent-mid: #4338ca;
+      --orw-accent-secondary: #0e7490;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --orw-text: #ffffff;
+        --orw-accent: #a855f7;
+        --orw-accent-mid: #6366f1;
+        --orw-accent-secondary: #38bdf8;
+      }
+    }
+  </style>
+  <defs>
+    <linearGradient id="orw-mark-iris" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="var(--accent, var(--orw-accent))" />
+      <stop offset="52%" stop-color="var(--accent-mid, var(--orw-accent-mid))" />
+      <stop offset="100%" stop-color="var(--accent-secondary, var(--orw-accent-secondary))" />
+    </linearGradient>
+  </defs>
+
+  <g>
+    <path
+      d="M 88 128 C 140 64, 260 64, 312 128"
+      fill="none"
+      stroke="var(--text, var(--orw-text))"
+      stroke-width="16"
+      stroke-linecap="round"
+    />
+    <path
+      d="M 88 160 C 140 224, 260 224, 312 160"
+      fill="none"
+      stroke="var(--text, var(--orw-text))"
+      stroke-width="16"
+      stroke-linecap="round"
+    />
+
+    <circle cx="70" cy="144" r="6" fill="var(--accent, var(--orw-accent))" />
+    <circle cx="330" cy="144" r="6" fill="var(--accent-secondary, var(--orw-accent-secondary))" />
+
+    <circle cx="200" cy="144" r="45" fill="url(#orw-mark-iris)" />
+
+    <rect
+      x="174"
+      y="144"
+      width="13"
+      height="17"
+      rx="3.2"
+      fill="var(--primary-fg, var(--orw-primary-fg))"
+      fill-opacity="0.88"
+    />
+    <rect
+      x="193.5"
+      y="131"
+      width="13"
+      height="30"
+      rx="3.2"
+      fill="var(--primary-fg, var(--orw-primary-fg))"
+      fill-opacity="0.94"
+    />
+    <rect
+      x="213"
+      y="118"
+      width="13"
+      height="43"
+      rx="3.2"
+      fill="var(--primary-fg, var(--orw-primary-fg))"
+    />
+    <line
+      x1="170"
+      y1="166.5"
+      x2="230"
+      y2="166.5"
+      stroke="var(--primary-fg, var(--orw-primary-fg))"
+      stroke-width="3.5"
+      stroke-linecap="round"
+    />
+  </g>
+</svg>
+

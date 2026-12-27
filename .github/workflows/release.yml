@@ -1,0 +1,93 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build release artifacts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Build frontend
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - name: Build wheel and sdist
+        run: uv build
+      - name: Verify wheel includes the built frontend
+        run: |
+          python - <<'PY'
+          import glob
+          import sys
+          import zipfile
+
+          wheel = glob.glob("dist/*.whl")[0]
+          with zipfile.ZipFile(wheel) as archive:
+              names = archive.namelist()
+          if not any(name.endswith("openrouter_watch/web/index.html") for name in names):
+              sys.exit("Wheel is missing the built frontend (openrouter_watch/web/index.html)")
+          print(f"OK: {wheel} contains the built frontend")
+          PY
+      - name: Bundle per-OS installers with the wheel
+        run: |
+          python - <<'PY'
+          import os
+          import pathlib
+          import shutil
+          import tarfile
+          import zipfile
+
+          dist = pathlib.Path("dist")
+          release = pathlib.Path("release")
+          release.mkdir(exist_ok=True)
+          for item in dist.iterdir():
+              if item.is_file() and item.name != ".gitignore":
+                  shutil.copy2(item, release / item.name)
+
+          wheel = next(dist.glob("openrouter_watch-*.whl"))
+          windows_installer = pathlib.Path("installers/windows/Install OpenRouter Watch.bat")
+          macos_installer = pathlib.Path("installers/macos/Install OpenRouter Watch.command")
+          linux_installer = pathlib.Path("installers/linux/install-openrouter-watch.sh")
+          os.chmod(macos_installer, 0o755)
+          os.chmod(linux_installer, 0o755)
+
+          def add_to_zip(zip_path: pathlib.Path, files: list[pathlib.Path]) -> None:
+              with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as archive:
+                  for path in files:
+                      archive.write(path, arcname=path.name)
+
+          add_to_zip(release / "OpenRouter-Watch-Windows.zip", [windows_installer, wheel])
+          add_to_zip(release / "OpenRouter-Watch-macOS.zip", [macos_installer, wheel])
+          with tarfile.open(release / "OpenRouter-Watch-Linux.tar.gz", "w:gz") as archive:
+              archive.add(linux_installer, arcname=linux_installer.name)
+              archive.add(wheel, arcname=wheel.name)
+          for item in sorted(release.iterdir()):
+              print(f"{item.name}: {item.stat().st_size} bytes")
+          PY
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: openrouter-watch-release
+          path: release/*
+      - name: Publish GitHub Release assets
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release/*
+          generate_release_notes: true
