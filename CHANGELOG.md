@@ -2,13 +2,17 @@
 
 All notable changes to OpenRouter Watch are documented here.
 
-## [Unreleased]
+## [2.0.3] - 2026-12-27
 
 ### Added
 
 - A warning-colored (red) plus badge before the displayed model title in Analyze when that model is not yet a quickstart; hovering shows the existing translated tooltip and clicking adds it as a quick button.
-- Corrected the state color semantics by swapping the existing palettes: warning is now red (most urgent), attention is the original warm orange/amber (notice), and success stays green; the Multiple endpoints badge and guardrail replacement status use the attention color again.
 - GPT-6.3 Astra (`openai/gpt-6.3-astra`) and Claude Fable 5.2 (`anthropic/claude-fable-5.2`) are now part of the 20 default quickstarts.
+
+### Changed
+
+- Corrected the state color semantics by swapping the existing palettes: warning is now red (most urgent), attention is the original warm orange/amber (notice), and success stays green; the Multiple endpoints badge and guardrail replacement status use the attention color again.
+- The guardrail lock icon beside allowed provider rows now uses the success green instead of the separate gold color.
 
 ## [2.0.2] - 2026-12-27
 

@@ -55,6 +55,7 @@ Add focused tests for new behavior in the existing test files (`tests/test_*.py`
 
 - Keep changes focused and update related docs (`docs/cli.md`, `docs/permissions.md`, README) when behavior changes.
 - Make sure all quality checks pass.
+- User-facing changes must be released with a new version bump and tag; pushing to `main` alone does not update the GitHub release bundles. See [docs/release.md](docs/release.md#release-rule--do-not-forget-the-bundles).
 - Describe the user-visible effect and any OpenRouter API limitation involved.
 
 By contributing, you agree that your contributions are licensed under the MIT License.

@@ -2,6 +2,20 @@
 
 OpenRouter Watch has two supported installation paths. This document explains what belongs to each path and what to keep in sync when releasing.
 
+## Release rule — do not forget the bundles
+
+**Every user-facing change on `main` must be published as a new GitHub Release.** The download links in the README use `/releases/latest/download/...`, and those bundle assets only change when a new `vX.Y.Z` tag is pushed and the Release workflow succeeds. Pushing a commit to `main` alone does **not** update the installers or wheels for end users.
+
+After any feature, bug fix, UI change or documentation change that affects the app:
+
+1. Bump the version everywhere listed in the checklist below.
+2. Move the `Unreleased` changelog entries under the new version heading.
+3. Run the validation commands.
+4. Commit to `main`, push, create and push the annotated `vX.Y.Z` tag.
+5. Wait for the **Release** workflow to finish, then verify `/releases/latest` and all bundle download links.
+
+Do not leave user-facing changes sitting only on `main` without a release tag.
+
 ## 1. Release bundle (end users)
 
 - **Purpose:** zero-tooling installation for people who only want to use the app. Requires only Python 3.11+.

@@ -80,7 +80,7 @@ def _keys_payload() -> list[dict[str, Any]]:
 def test_version_option() -> None:
     result = runner.invoke(app, ["--version"])
     assert result.exit_code == 0
-    assert "openrouter-watch 2.0.2" in result.output
+    assert "openrouter-watch 2.0.3" in result.output
 
 
 def test_models_search_json() -> None:

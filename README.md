@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img alt="version 2.0.2" src="https://img.shields.io/badge/version-2.0.2-7c3aed?style=flat-square">
+  <img alt="version 2.0.3" src="https://img.shields.io/badge/version-2.0.3-7c3aed?style=flat-square">
   <img alt="license MIT" src="https://img.shields.io/badge/license-MIT-10b981?style=flat-square">
   <img alt="python 3.11+" src="https://img.shields.io/badge/python-3.11%2B-3776ab?style=flat-square&logo=python&logoColor=white">
   <img alt="FastAPI + Svelte 5" src="https://img.shields.io/badge/stack-FastAPI%20%2B%20Svelte%205-0f766e?style=flat-square">
